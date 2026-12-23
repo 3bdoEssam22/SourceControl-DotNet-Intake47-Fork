@@ -1,0 +1,41 @@
+== history 
+  -- changes on files 
+  -- who made updates 
+  -- versions 
+=== DB: Save  changes on any files  
+=== CVCS && DVCS 
+
+==== install git (https://git-scm.com/book/it/v2/Per-Iniziare-Installing-Git)
+
+=== core editor ==> install , command ( git config --global core.editor "code --wait"
+)
+
+=========  Start ON Any Project 
+
+** iniatialize git : git init 
+
+
+Working Area                 Staging Area        Local Repo(.git)       Remote Repo
+-- untracked files             (tracked file)
+   ** files doesn't added
+-- files has changes
+
+
+                ============>git add fN
+                             git add f1 f2 
+                             git add .
+                             git add --all
+
+                             ========================> git commit -m "msg"
+                                        message : "type(scope):short description:
+                                        types:https://gist.github.com/qoomon/5dfcdf8eec66a051ecd85625518cfd13#types
+                                       
+                                        Ex: git commit -m "feat:(auth):add login function"
+        
+
+        ===================================== file must be added (git add fileName)=====================> git commit -a -m "msg"
+                                                                    git commit -am "msg"
+
+
+                                                                    ****** changes add on last commit **
+                                                                           git commit --amend 
