@@ -1,0 +1,38 @@
+# Difference Between Git Revert and Git Reset --hard
+
+### 1. Git Revert
+- `git revert` creates a new commit that reverses the changes made by a previous commit.
+- It does not delete the original commit.
+- It preserves the project history.
+- It is safer to use when working with a team or when changes have already been pushed to a remote repository.
+
+### 2. Git Reset --hard
+- `git reset --hard HEAD~1` moves the current branch back by one commit.
+- It removes the latest commit from the current branch history.
+- It resets the working directory and staging area to match the previous commit.
+- It permanently discards uncommitted changes in the working directory and staging area.
+- It is mainly used for local changes that have not been shared with others.
+
+### Main Difference
+- **Git Revert:** Undoes changes by creating a new commit while keeping the previous history.
+- **Git Reset --hard:** Moves the branch pointer backward and removes the latest commit from the current branch history.
+
+**Example:**
+
+Before:
+
+`A → B → C`
+
+After `git revert HEAD`:
+
+`A → B → C → D`
+
+(D is a new commit that reverses C.)
+
+After `git reset --hard HEAD~1`:
+
+`A → B`
+
+(C is removed from the current branch history.)
+
+**Note:** Use `git revert` for shared commits and `git reset --hard` mainly for local commits that you want to discard.
