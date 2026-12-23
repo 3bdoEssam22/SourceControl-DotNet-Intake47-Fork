@@ -1,0 +1,108 @@
+1) Difference between git revert and Git Reset --hard Head~1
+
+A. git revert:
+1.Creates a NEW commit. 
+2. The new commit reverses the changes made by an earlier commit.
+3. The original commit stays in the Git history.
+4. Safer for shared branches. - Command: git revert HEAD
+
+B. git reset --hard Head~1 :
+1. Doesn't create a commit.
+2.Rewrites branch history.
+3.Moves branch backward.
+4. Risky for shared branches.
+- Command: git reset --hard Head~1
+
+
+2) How to rollback to a specific commit (local)
+Rollback: Returning the project to a previous state by selecting a specific commit from its history.
+
+Commit Hash (Commit SHA):
+1.Every commit in Git has a Unique Identifier.
+2.This identifier is called a Commit Hash or Commit SHA.
+3.Git uses it to uniquely identify and distinguish each commit from others.
+
+When you run git log --oneline--> a1b2c3d Add Login Page
+
+* a1b2c3d ? Commit Hash (SHA).
+* Add Login Page ? Commit Message.
+
+Steps to Rollback Locally: 
+
+Step 1: View the commit history --> git log --oneline
+     - Displays the commit history in a short format.
+     - Shows each commit's hash and commit message.
+Step 2: Copy the commit hash
+     - Find the commit you want to return to.
+     - Copy its commit hash.
+Step 3: Run the following command: git reset --hard <commit-hash>
+     - git: Runs a Git command.
+     - reset: Moves the current branch to a specific commit.
+     -  --hard: Updates the branch, staging area, and working                     directory to match the selected commit.
+- <commit-hash>: The hash of the commit you want to return to.
+3) How to Rollback to a Specific Commit (Remote)
+
+Remote Rollback: Returning a remote branch to a previous commit when the changes have already been pushed.### Steps
+
+Step 1: Check commit history
+     -git log --oneline
+Step 2: Reset the local branch
+     -git reset --hard <commit-hash>
+Step 3: Update the remote branch
+     -git push --force-with-lease origin <branch-name>
+
+Replace <commit-hash> with the required commit hash.
+
+Replace <branch-name> with your branch name, e.g. main.
+
+--force-with-lease updates the remote branch while checking for unexpected remote changes.
+
+
+4) SHA Algorithms
+
+1. What is SHA?
+SHA stands for Secure Hash Algorithm.
+SHA is a family of cryptographic hash algorithms.
+It converts input data into a fixed-length string called a Hash Value.
+
+The output length depends on the algorithm used.
+
+2. Types of SHA Algorithms
+*Algorithm    *Hash Length
+ -SHA-1       160 bits (40 characters)
+ -SHA-256     256 bits (64 characters)
+ -SHA-512      512 bits (128 characters)
+
+3. SHA in Git
+Git uses Hashes to identify its objects, including Commits, Trees, and Blobs. Every Commit has a unique Commit Hash.
+Git repositories can use SHA-1 or SHA-256.
+
+Important:
+SHA is the hashing algorithm.
+Commit Hash is the resulting identifier of a commit.
+
+5) SSH Keys
+1. What is SSH?
+SSH stands for Secure Shell.
+SSH is a secure protocol used to connect to remote systems.
+Git uses SSH to securely communicate with remote repositories, such as GitHub.
+
+2. What is an SSH Key?
+An SSH Key is a pair of cryptographic keys used to authenticate your identity without entering your password every time.
+
+It consists of:
+
+Public Key: Can be shared with GitHub.
+
+Private Key: Must be kept secret and stored on your computer.
+
+3. How Does SSH Authentication Work?
+Generate a pair of SSH keys.
+Add the Public Key to your GitHub account.
+Keep the Private Key on your computer.
+GitHub uses the keys to verify your identity when connecting through SSH.
+
+4. Benefits of SSH Keys
+Secure authentication.
+No need to enter your GitHub password every time.
+Secure communication between your computer and GitHub.
