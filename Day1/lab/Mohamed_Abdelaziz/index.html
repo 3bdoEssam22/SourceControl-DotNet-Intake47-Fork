@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Authentic Taste Restaurant | Charcoal Grill & Oriental Cuisine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">Authentic <span>Taste</span></a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#reserve">Reserve</a></li>
+      </ul>
+      <a href="#reserve" class="btn">Book a Table</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container">
+        <span class="hero-badge">Charcoal-Grilled Specialties</span>
+        <h1>Authentic flavors crafted fresh with passion every day</h1>
+        <p>Enjoy a warm dining experience that brings together homemade tradition and the finest fresh ingredients in a welcoming atmosphere for family and friends.</p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn">Explore Menu</a>
+          <a href="#reserve" class="btn btn-outline">Reserve Now</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="container">
+        <div class="section-head">
+          <h2>Signature Dishes</h2>
+          <p>A curated selection of our guests' most-ordered favorites</p>
+        </div>
+
+        <div class="menu-grid">
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80" alt="Mixed Grill Platter" />
+            <div class="card-body">
+              <div class="card-top">
+                <h3>Mixed Grill Platter</h3>
+                <span class="price">$18.50</span>
+              </div>
+              <p>Charcoal-grilled kebab, kofta, and shish tawook served with basmati rice and fresh salads.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=800&q=80" alt="Grilled Kofta" />
+            <div class="card-body">
+              <div class="card-top">
+                <h3>House Grilled Kofta</h3>
+                <span class="price">$14.00</span>
+              </div>
+              <p>Fresh minced beef seasoned with our signature spice blend, served with tahini and warm flatbread.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80" alt="Charcoal Chicken" />
+            <div class="card-body">
+              <div class="card-top">
+                <h3>Charcoal-Grilled Chicken</h3>
+                <span class="price">$12.50</span>
+              </div>
+              <p>Half chicken marinated in lemon and herbs, served with crispy fries and garlic dip.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="about-box">
+          <div>
+            <h2>The Story Behind Authentic Taste</h2>
+            <p>For over 15 years, we have served charcoal-grilled dishes made with daily fresh cuts and carefully selected spices to deliver a memorable dining experience on every visit.</p>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>15+</strong>Years Experience</div>
+            <div class="stat"><strong>45+</strong>Signature Dishes</div>
+            <div class="stat"><strong>4.9</strong>Guest Rating</div>
+            <div class="stat"><strong>12–1</strong>Open Daily</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reserve">
+      <div class="container">
+        <div class="section-head">
+          <h2>Reserve a Table</h2>
+          <p>Fill in your details and we will confirm your reservation right away</p>
+        </div>
+
+        <form class="reserve-card" onsubmit="event.preventDefault(); alert('Your reservation request has been received! We will contact you shortly.'); this.reset();">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input id="name" type="text" placeholder="John Doe" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input id="phone" type="tel" placeholder="+1 234 567 8900" required />
+            </div>
+            <div class="form-group">
+              <label for="guests">Party Size</label>
+              <select id="guests">
+                <option>2 Guests</option>
+                <option>4 Guests</option>
+                <option>6 Guests</option>
+                <option>8+ Guests</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="date">Date & Time</label>
+              <input id="date" type="datetime-local" required />
+            </div>
+            <div class="form-group full">
+              <label for="notes">Special Requests (Optional)</label>
+              <textarea id="notes" rows="3" placeholder="e.g., quiet corner table or dietary preferences..."></textarea>
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn submit-btn">Confirm Reservation</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Authentic Taste Restaurant — All Rights Reserved</p>
+    </div>
+  </footer>
+
+</body>
+</html>
