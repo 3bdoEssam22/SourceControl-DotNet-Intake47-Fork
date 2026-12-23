@@ -1,0 +1,32 @@
+command git revert && git reset --hard Head~1
+{
+Git revert:
+Creates a new commit that reverses the changes introduced by the previous commit.
+The previous commit still exists in the history.
+
+Git reset --hard HEAD~1:
+Moves HEAD back one commit and removes the latest commit from the current branch history.
+It also discards the changes introduced by that commit.
+}
+
+How to rollback to specific commit (local or remote)
+{
+Locally:
+git reset --hard (id of the commit)
+or
+git revert (id of the commit)..HEAD
+
+Remote:
+git reset --hard (id of the commit)
+git push --force-with-lease origin main
+or
+git revert <commit-hash>..HEAD
+git push origin main
+}
+
+
+SHA Algorithms: Is a hashing algorithm for hashing the data, In Git it hashes the commits.
+
+SSH: is a pair of cryptographic keys used to securely authenticate your identity when connecting to remote servers or services.
+
+
