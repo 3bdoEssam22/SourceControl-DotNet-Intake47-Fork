@@ -1,3 +1,6 @@
 command git revert && git reset --hard Head~1
 
 How to rollback to specific commit
+
+---- SHA  : Algorithms
+-- SSH KEY 

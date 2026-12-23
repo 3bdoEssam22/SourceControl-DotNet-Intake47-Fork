@@ -55,3 +55,17 @@ Working Area                 Staging Area        Local Repo(.git)       Remote R
                                                     local ===> staging 
                                                     save changes : git reaset --soft Head~N (numbers of steps)
                                                     delete changes:git reaset --hard Head~N (numbers of steps)
+
+
+
+******************************************** Link Between Git And GitHub *******************
+   -- create Account on github
+   -- handel configration Of Email : 
+     -- git config --global user.name "userName"
+     -- git config --global user.email "Email"
+
+
+     ******************************************* Create Repo On Github ********************
+
+     == README File : README.md : file ==> mark down language ===> Desripe project and how to use 
+            
