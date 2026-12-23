@@ -1,0 +1,106 @@
+
+In Git, Rollback means returning your project to a previous commit.
+
+There are different ways to do this depending on whether you want to keep the changes or remove them completely.
+
+1. Find the Commit You Want to Rollback To
+First, display the commit history:
+git log --oneline
+
+
+Example:
+a1b2c3d  Update login page
+d4e5f6a  Add database connection
+g7h8i9j  Create project structure
+
+
+Suppose you want to return to:
+d4e5f6a
+
+This is your target commit.
+
+Rollback Locally Using Git Reset
+git reset moves the current branch pointer to a specific commit.
+
+There are three types:
+A. Soft Reset
+git reset --soft d4e5f6a
+
+
+- Moves HEAD to the target commit.
+- Keeps changes from newer commits.
+- Keeps changes staged (ready to commit).
+
+Hard Reset
+git reset --hard d4e5f6a
+
+
+- Moves HEAD to the target commit.
+- Removes changes introduced by newer commits from your working directory.
+- Discards staged and unstaged changes.
+
+
+3. Rollback on Remote Repository (GitHub)
+What if you already pushed your commits to GitHub?
+
+There are two main approaches.
+Method 1: Git Reset + Force Push
+If you want to move the remote branch back to an older commit:
+
+Step 1: Reset locally
+git reset --hard d4e5f6a
+
+
+Step 2: Push the changes to GitHub
+git push --force-with-lease origin main
+
+
+This updates the remote branch to match your local branch.
+Important
+Force pushing rewrites remote branch history. It can remove commits from the branch and affect other developers working on it.
+
+Use this approach only when rewriting history is appropriate and coordinated.
+Method 2: Git Revert (Recommended for Shared Projects)
+git revert creates a new commit that reverses the changes introduced by an earlier commit.
+
+Example:
+git revert a1b2c3d
+
+
+This creates a new commit that undoes the changes made by a1b2c3d.
+
+Then push normally:
+git push origin main
+
+
+Why use Revert?
+- Does not delete previous commits.
+- Does not rewrite Git history.
+- Safer for shared repositories.
+- Other developers can continue working normally.
+------------------------------
+
+SHA stands for Secure Hash Algorithm.
+
+SHA is a family of cryptographic hash algorithms that converts input data (text, files, or other data) into a fixed-length string called a Hash.
+
+for example 
+Hello World => a591a6d40bf420404a011733...
+
+-------------------------------------------
+SSH stands for Secure Shell.
+
+SSH is a secure protocol that allows your computer to communicate with GitHub.
+
+Instead of repeatedly entering your username and password, you can use SSH keys to authenticate your connection.
+
+SSH uses two keys:
+- Public Key: Shared with GitHub.
+- Private Key: Stored securely on your computer.
+How does SSH Authentication work?
+1. Generate an SSH key pair on your computer.
+2. Add your Public Key to your GitHub account.
+3. Keep your Private Key on your computer.
+4. Your computer uses the Private Key to prove its identity.
+5. GitHub verifies the authentication.
+6. If authentication succeeds, your computer can securely communicate with GitHub.
