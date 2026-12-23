@@ -56,6 +56,13 @@ Working Area                 Staging Area        Local Repo(.git)       Remote R
                                                     save changes : git reaset --soft Head~N (numbers of steps)
                                                     delete changes:git reaset --hard Head~N (numbers of steps)
 
+                                                                                    ==================================>
+                                                                                    git remote add origin url 
+                                                                                    git push origin master 
+
+                                                                                    <===========
+                                                                                    git pull origin master (Merge)
+
 
 
 ******************************************** Link Between Git And GitHub *******************
@@ -69,3 +76,5 @@ Working Area                 Staging Area        Local Repo(.git)       Remote R
 
      == README File : README.md : file ==> mark down language ===> Desripe project and how to use 
             
+*********************************************** file .gitignore : has file name || folders that i want to not upload ========
+
