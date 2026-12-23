@@ -27,7 +27,7 @@ Rule of Thumb:
 
 1. Find the commit hash
 
------------------------
+------------------------
 
 git log --oneline (Copy the 7-character hash, e.g., a1b2c3d)
 
