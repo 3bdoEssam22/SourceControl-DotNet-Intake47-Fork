@@ -1,0 +1,38 @@
+# Difference Between Local and Remote Rollback in Git
+
+### 1. Local Rollback
+- Local rollback means returning the project on your computer to a previous commit.
+- It affects only the local repository.
+- The remote repository (GitHub) remains unchanged.
+- We can use `git reset --hard commitID` to move the local branch to a specific commit.
+- It does not require pushing changes to GitHub.
+
+### 2. Remote Rollback
+- Remote rollback means returning the project on the remote repository (GitHub) to a previous commit.
+- It affects the remote repository.
+- We can use `git reset --hard commitID` locally, followed by `git push --force-with-lease origin main` to update the remote branch.
+- Force pushing rewrites the remote branch history and may affect other team members.
+- Another safer option is using `git revert` and then pushing the new commits to GitHub. This preserves the commit history.
+
+### Main Difference
+- **Local Rollback:** Changes the project history on your computer only.
+- **Remote Rollback:** Changes the project history on GitHub.
+
+**Example:**
+
+Before rollback:
+
+- Local: `A → B → C → D`
+- Remote: `A → B → C → D`
+
+After Local Rollback to B:
+
+- Local: `A → B`
+- Remote: `A → B → C → D`
+
+After Remote Rollback to B:
+
+- Local: `A → B`
+- Remote: `A → B`
+
+**Note:** Local rollback affects your computer, while remote rollback affects the shared repository on GitHub.
