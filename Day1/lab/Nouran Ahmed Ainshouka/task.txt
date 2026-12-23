@@ -1,0 +1,67 @@
+1. Git Revert
+
+Creates a new commit that undoes the changes introduced by a previous commit.
+
+Does not delete the original commit from the Git history.
+
+Preserves the project history.
+
+It is safer when working with shared repositories and team projects.
+
+Commonly used to undo commits that have already been pushed to a remote repository.
+
+2. Git Reset --hard
+
+Moves the current branch (HEAD) to a previous commit.
+
+Removes the later commits from the current branch history.
+
+The --hard option resets the HEAD, staging area, and working directory to match the target commit.
+
+Any uncommitted changes in the staging area and working directory will be permanently discarded.
+
+It is mainly used for local commits that have not been shared with others.
+
+
+How to rollback to specific commit (local or remote)
+
+Local =>
+To get the commit hash (commit id) I want to return to use => git log --oneline 
+then use => git reset --hard e4f5g6h   / git reset --hard commit hash  =>  if I don't want to remove changes from the working directory.
+or use => git reset --soft commit hash => if I want to discard changes introduced after the specified commit, including uncommitted changes.
+
+remote =>
+two options :
+
+option 1 :
+1) Creates new commits that undo all changes introduced after the specified commit. 2) Preserves the existing commit history.
+
+
+git revert e4f5g6d..HEAD
+git push origin main
+
+option2 : 1) Moves the local branch to the specified commit. 2) Removes later commits from the current branch history. 3) Updates the remote branch using a force push. 4)Rewrites remote history 
+
+git reset --hard commit hash
+git push origin main --force-with-lease
+
+
+What is SHA in GitHub?
+
+SHA stands for Secure Hash Algorithm. It is a hashing algorithm used by Git to generate a unique ID for each commit.
+
+- Each commit has its own SHA (hash).
+- It helps Git identify commits and track changes.
+- We can use the commit SHA to return to a specific commit or perform other Git operations.
+- SHA is a one-way process, which means we cannot convert the hash back into the original data.
+
+
+
+What is SSH Key in GitHub?
+
+SSH stands for Secure Shell. It is a secure way to connect your local computer to GitHub without entering your password every time.
+
+- It uses two keys: a Public Key and a Private Key.
+- The Public Key is added to your GitHub account.
+- The Private Key stays on your local computer and should never be shared.
+- It allows you to securely push and pull code between your computer and GitHub.
