@@ -1,0 +1,60 @@
+# SSH (Secure Shell)
+
+### 1. What is SSH?
+- SSH stands for Secure Shell.
+- It is a network protocol used to establish a secure connection between two devices over a network.
+- It allows users to communicate with remote servers securely.
+- In Git, SSH is used to connect to remote repositories such as GitHub.
+
+### 2. What is an SSH Key?
+- An SSH Key is a pair of cryptographic keys used to verify a user's identity.
+- It consists of two keys:
+
+**1. Private Key**
+- Stored on your local computer.
+- Must be kept secret and should never be shared with anyone.
+- Used to prove your identity.
+
+**2. Public Key**
+- Can be shared with others.
+- Added to your GitHub account.
+- Used by GitHub to verify your identity.
+
+### 3. How Does SSH Work with GitHub?
+1. Generate a Public Key and a Private Key on your computer.
+2. Add the Public Key to your GitHub account.
+3. Keep the Private Key on your computer.
+4. When connecting to GitHub, your computer uses the Private Key to prove your identity.
+5. GitHub verifies your identity using the Public Key.
+6. If authentication is successful, GitHub allows the connection.
+
+### 4. Advantages of SSH
+- Provides secure communication.
+- Protects authentication using cryptographic keys.
+- Avoids entering credentials repeatedly.
+- Allows secure Git operations such as Clone, Push, and Pull.
+
+### 5. SSH vs HTTPS
+
+- **SSH:** Uses SSH keys for authentication.
+- **HTTPS:** Uses HTTPS and typically authenticates through credentials or a Personal Access Token.
+
+### 6. Important SSH Commands
+
+Generate SSH Key:
+`ssh-keygen -t ed25519 -C "your_email@example.com"`
+
+Start SSH Agent:
+`eval "$(ssh-agent -s)"`
+
+Add Private Key:
+`ssh-add ~/.ssh/id_ed25519`
+
+Display Public Key:
+`cat ~/.ssh/id_ed25519.pub`
+
+Test GitHub Connection:
+`ssh -T git@github.com`
+
+### Summary
+SSH (Secure Shell) is a secure protocol used to connect to remote servers. In Git, it allows us to communicate with GitHub securely using a pair of keys (Public Key and Private Key) instead of entering credentials every time.
