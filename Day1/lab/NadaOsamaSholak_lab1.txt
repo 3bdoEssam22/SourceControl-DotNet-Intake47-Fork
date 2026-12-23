@@ -1,0 +1,147 @@
+1) git revert
+
+git revert is a Git command used to undo a previous commit without deleting it from the Git history.
+It creates a new commit that reverses the changes introduced by an existing commit.
+command: git revert <commit-hash>
+    this means: Git creates a new commit that reverses the changes made in commit
+
+Difference between git revert and git reset
+git revert	                                 git reset
+Creates a new commit	                     Moves the HEAD pointer
+Keeps commit history	                     Can remove commits from the current branch history
+Safe for shared branches	                 Can be risky for shared branches
+Undoes changes by adding opposite changes	 Moves the branch to an earlier state
+
+Revert the last commit:
+    git revert HEAD
+Revert a specific commit:
+    git revert <commit-hash>
+Revert without automatically committing:
+    git revert --no-commit <commit-hash>
+
+Revert = Undo changes + Keep history.
+
+
+2) how to roll back specific commit
+
+1. Rollback locally using git reset
+
+Option A: Soft reset
+git reset --soft <commit-hash>
+
+- Moves HEAD to the specified commit.
+- Keeps changes from the removed commits staged.
+- You can commit them again later.
+
+
+Option B: Mixed reset (default)
+git reset <commit-hash>
+Or:
+git reset --mixed <commit-hash>
+
+- Moves HEAD to the specified commit.
+- Keeps changes in your working directory.
+- Removes them from the staging area.
+
+
+Option C: Hard reset
+git reset --hard <commit-hash>
+- Moves HEAD to the specified commit.
+- Deletes changes introduced by later commits from your working directory and staging area.
+- Those later commits are removed from the current branch history.
+ Note: Uncommitted changes can also be lost. Make sure you don't need them before using --hard.
+
+2. Rollback a remote repository
+If you've already pushed commits to GitHub, you have two approaches.
+
+Option A: Using git revert (recommended)
+git revert <commit-hash>
+git push origin main
+    This creates a new commit that reverses the changes after the selected commit only if you revert those later commits.
+    The history is preserved.
+
+
+Option B: Using git reset + force push
+If you want the remote branch itself to point back to C:
+git reset --hard <commit-hash>
+git push origin main --force-with-lease
+    - Rewrites remote branch history.
+    - Removes later commits from the branch.
+    - Can affect other developers working on the same branch.
+    -  Use this only when rewriting shared history is acceptable.
+
+
+
+3) SHA (Secure Hash Algorithm)
+
+SHA is a family of cryptographic hash functions. It takes input data of any size
+and produces a fixed-length hash (also called a digest).
+
+Example:
+Input: Hello
+
+SHA-256:
+185f8db32271fe25f561a6fc938b2e264306ec304eda518007d1764826381969
+
+Main characteristics:
+- One-way: It is computationally infeasible to recover the original input from
+  its hash.
+- Deterministic: The same input produces the same hash.
+- Fixed length: The output length depends on the SHA algorithm.
+- Avalanche effect: A small input change produces a significantly different hash.
+
+Common SHA algorithms:
+- SHA-1: 160-bit output (considered insecure for collision resistance).
+- SHA-256: 256-bit output.
+- SHA-384: 384-bit output.
+- SHA-512: 512-bit output.
+
+SHA in Git:
+- Git uses hashes to identify objects such as commits, trees, and blobs.
+- A commit hash is calculated from the commit object and its contents/metadata.
+- You can view commit hashes with:
+      git log --oneline
+- Git has historically used SHA-1. Git also supports SHA-256 repositories.
+
+Important:
+SHA is hashing, not encryption. Hashing is not designed to be reversed.
+
+
+
+4) SSH (Secure Shell)
+SSH is a network protocol that provides a secure, encrypted connection between
+a client and a remote server.
+
+In Git, SSH is commonly used to authenticate your computer with remote hosting
+services such as GitHub, so you can fetch, pull, and push without entering your
+account password each time.
+
+SSH key pair:
+- Private Key:
+  - Stored on your computer.
+  - Must be kept secret.
+  - Used to prove that you own the key pair.
+- Public Key:
+  - Can be shared with the service (for example, GitHub).
+  - Added to your GitHub account.
+  - Used by the service to verify authentication.
+
+How to generate and configure an SSH key (Ed25519):
+
+Step 1: Generate a key pair
+    ssh-keygen -t ed25519 -C "your_email@example.com"
+
+Step 2: Start the SSH agent (Git Bash / Linux / macOS)
+    eval "$(ssh-agent -s)"
+
+Step 3: Add the private key to the agent
+    ssh-add ~/.ssh/id_ed25519
+
+Step 4: Display the public key
+    cat ~/.ssh/id_ed25519.pub
+
+Step 5: Copy the public key and add it to GitHub:
+    GitHub -> Settings -> SSH and GPG keys -> New SSH key
+
+Step 6: Test the connection
+    ssh -T git@github.com
