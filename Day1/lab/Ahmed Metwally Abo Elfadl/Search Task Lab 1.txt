@@ -1,0 +1,18 @@
+Git Revert
+Revert makes a new commit.
+It cancels the changes from an old commit.
+It is safe to use with shared work.
+
+Git Reset --hard
+Reset moves the branch back to an old commit.
+It deletes newer local commits and changes.
+Be careful: the deleted work may be hard to get back.
+
+SHA
+A SHA is a code that identifies a Git commit.
+We use it to find a specific commit.
+
+SSH Key
+An SSH key helps connect to GitHub.
+The public key can be shared with GitHub.
+The private key must stay secret.

@@ -1,0 +1,31 @@
+--git revert: A command that undoes the changes introduced by a specific commit by creating a new commit,
+ without deleting the original commit from the history.
+ 
+
+Git Revert	      ->Creates a new commit to undo previous changes
+                  ->Keeps the original commit in history.
+                  ->Reverses the changes of a specific commit.
+                 
+
+
+Git Reset --hard  ->Moves HEAD back to a previous commit.
+                  ->Removes later commits from the current branch history.
+                  ->Discards changes after the target commit.
+                  
+--------------------------------------------------------------------------------
+How to rollback to specific commit (local or remote)
+
+local rollback  ->git reset --hard <commit-id>
+remote rollback ->git reset --hard <commit-id>
+                  git push --force-with-lease origin master
+
+------------------------------------------------------------------------------
+SHA (Secure Hash Algorithm)-> A cryptographic algorithm used by Git to generate a unique hash identifier
+ for each commit and object in the repository.
+ ------------------------------------------------------------------------------
+ SSH Key (Secure Shell Key) -> A pair of digital keys (Public Key and Private Key) used by
+  Git to establish a secure connection between your computer and GitHub without entering your password every time.
+- Public Key ->Added to your GitHub account.
+- Private Key-> Stored on your computer and must never be shared with anyone.
+- It is a secure way to verify your identity and connect your computer to GitHub.
+-----------------------------------------------------------------------------------

@@ -1,0 +1,30 @@
+Task Lab1
+1. What is Git Revert?
+Git Revert undoes the changes introduced by a specific commit by creating a NEW commit. The original commit stays in the history. Command: git revert <commit-hash>. 
+It is usually a safe choice for commits already pushed to a shared branch.
+
+-------------------------------------------------
+2. Difference between Git Revert and git reset --hard
+Git Revert: creates a new commit that reverses an earlier commit; preserves existing history and is suitable for shared branches.
+\ngit reset --hard: moves the current branch (HEAD) to a selected commit and makes the staging area and working directory match it.
+ Later commits are removed from the current branch history, and uncommitted changes can be lost. It rewrites history, so use caution if commits were already shared.
+
+---------------------------------------------------------
+3. How to roll back to a specific commit (Local and Remote)
+1) Find the commit: git log --oneline 2) Local rollback: git reset --hard <commit-hash>  (moves the local branch to that commit; destructive to later uncommitted work).
+   3) Remote rollback: after confirming that rewriting remote history is intended and coordinating with the team, run: git push --force-with-lease origin <branch-name>.
+ This updates the remote branch to match your reset local branch. It can affect collaborators.\nSafer alternative for shared branches: use git revert for the relevant commit(s),
+ then push normally with git push origin <branch-name>.
+
+----------------------------------------------
+4. What is an SSH Key?
+SSH (Secure Shell) keys are used to authenticate securely between your computer and a remote service such as GitHub. 
+SSH uses a key pair: the PUBLIC key is added to GitHub, while the PRIVATE key stays on your computer and must never be shared. 
+This lets you connect without entering your account credentials for every Git operation.
+
+-----------------------------------------------------
+5. What is the SHA Algorithm?
+SHA (Secure Hash Algorithm) is a family of cryptographic hash functions. It converts data of any size into a fixed-length hash (a digital fingerprint). 
+The same input produces the same hash; a small input change produces a very different hash. SHA-256 creates a 256-bit hash (64 hexadecimal characters).
+ Git uses hash-based identifiers for commits and objects. Hashing is one-way and is different from encryption. Do not use plain SHA-256 alone for password storage; 
+use a password-hashing algorithm such as Argon2id or bcrypt.
