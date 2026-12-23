@@ -78,3 +78,8 @@ Working Area                 Staging Area        Local Repo(.git)       Remote R
             
 *********************************************** file .gitignore : has file name || folders that i want to not upload ========
 
+************** gitHub Pages : deploy using github 
+                   -- has file with name index.html on same path of folder .git 
+
+****************** Collaporators  : Has Access On Github Repo ********************
+-- setting ==> collaborators ==> add person using Email (Invitation)
