@@ -1,6 +1,18 @@
 command git revert && git reset --hard Head~1
 
-How to rollback to specific commit
+How to rollback to specific commit (local or remote)
 
 ---- SHA  : Algorithms
--- SSH KEY 
+-- SSH KEY   
+
+
+
+=============== on my repo ============
+create folder with his name : ssh key 
+
+
+================== create repo on  your git hub =========
+add me As Collaborator : ayaatadel
+
+create file=> html , css  , .gitignore , README.md File  ===> deploy using gitHub pages  
+ 
