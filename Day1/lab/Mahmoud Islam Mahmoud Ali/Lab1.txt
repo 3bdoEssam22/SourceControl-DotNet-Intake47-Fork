@@ -1,0 +1,143 @@
+1.GIT REVERT VS. GIT RESET --HARD HEAD~1
+====================================
+
+----git revert <commit>
+----------------------
+- Safe undo.
+- Creates a new commit that reverses the old one.
+- Keeps your history intact.
+- Use this for shared/pushed branches.
+
+----git reset --hard HEAD~1
+--------------------------
+- Destructive undo.
+- Deletes the last commit and any uncommitted changes.
+- Rewrites history.
+- Use this only for local, unpushed commits.
+
+Rule of Thumb:
+--------------
+- Already pushed? Use `git revert`.
+- Only local? Use `git reset --hard HEAD~1`.
+
+
+====================================
+2.HOW TO ROLLBACK TO A SPECIFIC COMMIT
+====================================
+
+1. Find the commit hash
+
+------------------------
+
+git log --oneline (Copy the 7-character hash, e.g., a1b2c3d)
+
+
+OPTION A: Safe Rollback (Remote / Shared Branches)
+--------------------------------------------------
+
+Keeps history and adds a new commit undoing everything after a1b2c3d.
+git revert --no-commit a1b2c3d..HEAD
+git commit -m "Rollback to a1b2c3d"
+git push origin main
+
+OPTION B: Hard Reset (Erases History)
+-------------------------------------
+
+Permanently deletes commits and uncommitted work after a1b2c3d.
+Local only:
+git reset --hard a1b2c3d
+If already pushed to remote:
+git reset --hard a1b2c3d
+git push --force-with-lease origin main
+
+===========================
+3.SHA (SECURE HASH ALGORITHM)
+===========================
+
+What is SHA?
+------------
+SHA is a family of cryptographic hash functions. It takes an input of
+any size (a file, password, or Git commit) and turns it into a
+fixed-length string of letters and numbers (a hash or digest).
+
+Key Properties:
+* One-way: You cannot reverse the hash back into the original data.
+* Deterministic: The exact same input always produces the exact same hash.
+* Avalanche Effect: Changing even one letter completely changes the hash.
+
+
+The Main SHA Versions
+---------------------
+1. SHA-1
+   - Output Length: 40 hex characters (160-bit)
+   - Security: Deprecated (weak against attacks)
+   - Common Uses: Legacy systems, Git (historically)
+
+2. SHA-2 (SHA-256)
+   - Output Length: 64 hex characters (256-bit)
+   - Security: Secure (industry standard)
+   - Common Uses: Passwords, SSL certificates, Bitcoin, newer Git repos
+
+3. SHA-3
+   - Output Length: Variable (e.g., 256 or 512-bit)
+   - Security: Secure (modern alternative)
+   - Common Uses: Modern cryptography, backup standard to SHA-2
+
+
+How Git Uses SHA
+----------------
+Every commit hash in `git log --oneline` (like a1b2c3d) is the first
+7 characters of a full 40-character SHA-1 hash (or 64-character SHA-256
+hash in newer repositories).
+
+Git uses SHA to:
+1. Give every commit, file, and folder a unique ID.
+2. Detect if any file has been changed or corrupted.
+
+=======
+4-SSH KEY
+=======
+
+What is an SSH Key?
+-------------------
+A pair of cryptographic keys used to securely log in to servers or push/pull
+code (GitHub, GitLab) without typing a password every time.
+
+
+How It Works (Padlock Analogy)
+------------------------------
+1. Public Key (e.g., id_ed25519.pub)
+   * Like an open padlock.
+   * Safe to share; paste it into GitHub, GitLab, or a server.
+
+2. Private Key (e.g., id_ed25519)
+   * Like the physical key that unlocks the padlock.
+   * Stays on your computer. NEVER share it with anyone.
+
+
+HOW TO SET UP AN SSH KEY FOR GIT (WINDOWS)
+------------------------------------------
+
+1. Generate the key (Git Bash, CMD, or PowerShell):
+   ssh-keygen -t ed25519 -C "your_email@example.com"
+   (Press Enter for the default file location and optional passphrase.)
+
+2. Copy your public key:
+   cat ~/.ssh/id_ed25519.pub
+   (Copy the entire line starting with ssh-ed25519 ...)
+
+3. Add it to GitHub / GitLab:
+   Go to Settings -> SSH and GPG keys -> New SSH key.
+   Give it a title, paste the public key, and save.
+
+4. Test the connection:
+   ssh -T git@github.com
+   (Type "yes" if prompted.)
+
+
+SSH vs. HTTPS
+-------------
+* SSH Key: Automatic key pair, very secure, set up once and push/pull freely.
+* HTTPS:   Uses login/token, may require re-authenticating.
+
+
