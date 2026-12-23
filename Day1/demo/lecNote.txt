@@ -39,3 +39,19 @@ Working Area                 Staging Area        Local Repo(.git)       Remote R
 
                                                                     ****** changes add on last commit **
                                                                            git commit --amend 
+
+
+                           <===================  
+                           file ==> git add ==> Working
+                           git reset fileName ===> working area save code                                       
+                           git reset  ===>  reset all files that added ==> working ared save code 
+                           git restore --staged fileName ===> working area save code   
+
+  changes ==> delete changes
+  working : git restore fileName (remove all changes)      
+
+
+                                                    < ==============================
+                                                    local ===> staging 
+                                                    save changes : git reaset --soft Head~N (numbers of steps)
+                                                    delete changes:git reaset --hard Head~N (numbers of steps)
