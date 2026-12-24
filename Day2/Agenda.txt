@@ -1,0 +1,39 @@
+=== Brenches 
+ -- list all branches : git branches
+     ** git branch     > local branches
+     ** git branch -a  > all branches
+     ** git branch -r  > remote branches
+
+ -- create branch  :
+       ** git branch branchName
+       ** git branch branchName
+
+ -- Rename Current Branch
+    ** git branch -m new-name
+    
+ -- Rename Another Branch
+    ** git branch -m old-name new-name
+
+ -- switch to another branch 
+       ** git switch branchName
+ --  create and switch to another branch 
+       ** git switch -c branchName
+
+ -- delete branch 
+   local :
+        -- merge changes
+        ** git branch -d branchName
+        -- with out merge changes
+        ** git branch -D branchName
+    Remote : 
+        ** git push origin -d branchName
+
+ -- push branch on git hub
+         ** git push origin branchName
+
+
+=== Pull Request 
+    == Differenet Between (git pull & Pull Request)
+=== Stashing
+=== Issues  & link Issue Using Project
+=== Organization 
