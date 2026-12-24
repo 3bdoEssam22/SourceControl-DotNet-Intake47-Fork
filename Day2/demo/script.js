@@ -1,3 +1,10 @@
+console.log("test conflict");
+var arr=["js","ai","bootstrap"];
+for (let index = 0; index < array.length; index++) {
+    const element = array[index];
+    
+}
+function addData()
 function register()
 {
     return "Register"
@@ -13,16 +20,40 @@ function UserData()
 function login()
 {
     console.log("Welcome from login function");
+    var arr=["js","ai","bootstrap"];
+for (let index = 0; index < array.length; index++) {
+    const element = array[index];
     
 }
 ()=>{
   return "hello"
 }
 var btn=document.getElementById("btn")
-
+function logout(){
+    console.log("logout");
+    var arr=["js","ai","bootstrap"];
+for (let index = 0; index < array.length; index++) {
+    const element = array[index];
+    
+}
+}
+console.log("lorenwmdnmaNW.DMNMf.ndDMFNMdnmfnmdnmsddfdsfmnsdnfnmdssb");
+var arr=["js","ai","bootstrap"];
+for (let index = 0; index < array.length; index++) {
+    const element = array[index];
+    
+}
 btn.addEventListener('click',(e)=>{
-    console.log("Button");
+    console.log(e.returnValue.value);
+    var arr=["js","ai","bootstrap"];
+for (let index = 0; index < array.length; index++) {
+    const element = array[index];
     
- return e.value;
-    
+}
 })
+
+var arr=["js","ai","bootstrap"];
+for (let index = 0; index < array.length; index++) {
+    const element = array[index];
+    
+}
