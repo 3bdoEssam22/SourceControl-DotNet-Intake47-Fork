@@ -5,6 +5,19 @@ for (let index = 0; index < array.length; index++) {
     
 }
 function addData()
+function register()
+{
+    return "Register"
+}
+
+let userName=document.getElementById("userName").innerText;
+function UserData()
+{
+    console.log("UserName");
+    
+}
+
+function login()
 {
     console.log("Welcome from login function");
     var arr=["js","ai","bootstrap"];
@@ -12,10 +25,9 @@ for (let index = 0; index < array.length; index++) {
     const element = array[index];
     
 }
+()=>{
+  return "hello"
 }
-var userEmail="iti@gmail.com"
-console.log("hello");
-
 var btn=document.getElementById("btn")
 function logout(){
     console.log("logout");
