@@ -45,6 +45,15 @@
           -- No conflict 
           -- Conflict 
               --- Solve conflict => add , commit 
+
+===================== Merge from Remote (Pull Request) ===========
+take changes from mater to login 
+repo > pull request > new Pull Request >
+      
+      main -------- compare
+       login <<<<<<< master
+  ****** coflict   =========> solve conflict 
+  ****** Not =============> Merge   
     
 
 
