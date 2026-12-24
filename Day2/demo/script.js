@@ -1,10 +1,21 @@
 console.log("test conflict");
-var arr=["js","ai","bootstrap"];
+function login()
+{
+    console.log("Welcome from login function");
+    var arr=["js","ai","bootstrap"];
 for (let index = 0; index < array.length; index++) {
     const element = array[index];
     
-}
-function addData()
+}}
+function login()
+{
+    console.log("Welcome from login function");
+    var arr=["js","ai","bootstrap"];
+for (let index = 0; index < array.length; index++) {
+    const element = array[index];
+    
+}}
+function addMembers(){}
 function register()
 {
     return "Register"
@@ -24,7 +35,7 @@ function login()
 for (let index = 0; index < array.length; index++) {
     const element = array[index];
     
-}
+}}
 ()=>{
   return "hello"
 }

@@ -1,4 +1,5 @@
-=== Brenches 
+=== Brenches  : it refere to features that you work
+branchName : type-feature
  -- list all branches : git branches
      ** git branch     > local branches
      ** git branch -a  > all branches
@@ -52,15 +53,45 @@ repo > pull request > new Pull Request >
       
       main -------- compare
        login <<<<<<< master
-  ****** coflict   =========> solve conflict 
-  ****** Not =============> Merge   
+  ****** coflict   =========> solve conflict  ===> choose (changes in two branches)
+  ****** Not =============> Merge automatic ===> (merege changes in master)
     
 
 
+=====================> team ===========>
+git status
+(add && commit)
+git push origin mybranch ====> changes are not in my code
+ (git pull remote branch) ==> git push 
 
+ git pull origin master ===> conflict (solve )
+ ********** start your code ===> add , commit , push
 
 === Pull Request 
     == Differenet Between (git pull & Pull Request)
+
 === Stashing
+
+  -- create stash : 
+     ** git stash
+     ** git stash -m "msg"
+-- list all stashes :
+   ** git stash list
+-- show stash content  ===> last in first out
+- delete from queue
+ ** git stash pop
+- save place in queue
+ ** git stash apply
+-- show spcific stash content 
+- delete from queue 
+ ** git stash pop stashId (stash@{0})
+- save place in queue
+ ** git stash apply stashId (stash@{0})
+== delete stash queue : 
+  ** git stash clear
+== delete specific stash queue : 
+  ** git stash drop stashId (stash@{0})
+
+  
 === Issues  & link Issue Using Project
 === Organization 
