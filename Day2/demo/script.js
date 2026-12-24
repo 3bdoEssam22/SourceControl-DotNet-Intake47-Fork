@@ -4,7 +4,7 @@ for (let index = 0; index < array.length; index++) {
     const element = array[index];
     
 }
-function addData()
+function addData(){}
 function register()
 {
     return "Register"
@@ -24,7 +24,7 @@ function login()
 for (let index = 0; index < array.length; index++) {
     const element = array[index];
     
-}
+}}
 ()=>{
   return "hello"
 }
