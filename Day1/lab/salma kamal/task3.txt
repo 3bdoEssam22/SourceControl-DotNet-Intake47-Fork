@@ -1,0 +1,53 @@
+# SHA (Secure Hash Algorithm)
+
+### 1. What is SHA?
+- SHA stands for Secure Hash Algorithm.
+- It is a family of cryptographic hash algorithms.
+- It converts input data into a fixed-length hash value.
+- The output is called a Hash or Hash Value.
+
+### 2. Main Characteristics of SHA
+
+**1. Fixed Length**
+- Each SHA algorithm produces a hash with a fixed length, regardless of the input size.
+- For example, SHA-1 produces 160 bits, while SHA-256 produces 256 bits.
+
+**2. One-Way Function**
+- It is easy to generate a hash from data, but it is not practically possible to recover the original data from the hash.
+
+**3. Small Change = Different Hash**
+- Changing even one character in the input usually produces a completely different hash value.
+
+### 3. Types of SHA
+
+| Algorithm | Hash Length |
+|---|---|
+| SHA-1 | 160 bits |
+| SHA-256 | 256 bits |
+| SHA-384 | 384 bits |
+| SHA-512 | 512 bits |
+
+**Note:** SHA-1 is no longer considered secure against collision attacks. SHA-256 and SHA-512 are more secure alternatives.
+
+### 4. Relationship Between SHA and Git
+- Git uses SHA to generate identifiers for commits and other objects.
+- Each commit has a unique identifier called a Commit Hash (SHA).
+- We can use the Commit Hash to identify a specific commit or return to it.
+- Git traditionally uses SHA-1 and also supports SHA-256 repositories.
+
+**Example:**
+
+When we execute:
+
+`git log --oneline`
+
+Git displays the commit hashes next to their messages.
+
+Example:
+
+`a1b2c3d Add Login`
+
+We can use this hash to refer to a specific commit.
+
+### Summary
+SHA (Secure Hash Algorithm) is a cryptographic hash function that converts data into a fixed-length hash value. Git uses SHA to generate identifiers for commits and other objects.

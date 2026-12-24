@@ -1,0 +1,87 @@
+Git Rollback, SHA, and SSH
+1. Git Rollback
+Rollback means returning your project to a previous commit in Git.
+
+There are different methods depending on whether you want to keep or delete the changes.
+Step 1: Find the Target Commit
+Use this command to display commit history:
+git log --oneline
+
+
+Example:
+a1b2c3d  Update login page
+d4e5f6a  Add database connection
+g7h8i9j  Create project structure
+
+
+Suppose you want to return to commit d4e5f6a. This is your Target Commit.
+Step 2: Rollback Locally Using Git Reset
+git reset moves the current branch (HEAD) to a previous commit.
+
+There are three types:
+
+A. Soft Reset
+git reset --soft d4e5f6a
+
+
+- Moves HEAD to the target commit.
+- Keeps changes from newer commits.
+- Keeps changes staged (ready to commit).
+B. Hard Reset
+git reset --hard d4e5f6a
+
+
+- Moves HEAD to the target commit.
+- Removes changes from newer commits.
+- Deletes staged and unstaged changes.
+Step 3: Rollback on GitHub (Remote Repository)
+If you have already pushed your commits to GitHub, there are two main methods.
+
+Method 1: Reset + Force Push
+
+Used to move the remote branch back to an older commit.
+git reset --hard d4e5f6a
+git push --force-with-lease origin main
+
+
+- Updates GitHub to match your local branch.
+- Rewrites remote history.
+- May affect other developers.
+Use it carefully, especially when working with a shared repository.
+
+Method 2: Git Revert (Recommended for Shared Projects)
+
+git revert creates a new commit that reverses the changes introduced by an existing commit.
+git revert a1b2c3d
+git push origin main
+
+
+Advantages:
+- Keeps previous commits in history.
+- Does not rewrite Git history.
+- Safer for shared projects.
+- Allows other developers to continue working normally.
+2. SHA (Secure Hash Algorithm)
+SHA is a family of cryptographic hash algorithms that converts data (text, files, etc.) into a fixed-length string called a Hash.
+
+Example:
+Hello World
+     ↓
+a591a6d40bf420404a011733...
+
+
+In Git: SHA is used to identify commits and other Git objects using unique hash values.
+3. SSH (Secure Shell)
+SSH is a secure protocol that allows your computer to communicate with GitHub.
+
+It allows you to authenticate without repeatedly entering your username and password.
+SSH Key Types
+1. Public Key: Added to your GitHub account and can be shared.
+2. Private Key: Stored securely on your computer and must never be shared.
+How SSH Authentication Works
+1. Generate an SSH key pair on your computer.
+2. Add the Public Key to your GitHub account.
+3. Keep the Private Key securely on your computer.
+4. Your computer uses the Private Key to prove its identity.
+5. GitHub verifies your identity.
+6. If authentication succeeds, a secure connection is established.

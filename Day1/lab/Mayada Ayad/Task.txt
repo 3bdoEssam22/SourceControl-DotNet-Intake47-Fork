@@ -1,0 +1,153 @@
+GIT SEARCHED TASKS
+=================
+
+1. GIT REVERT vs. GIT RESET --HARD HEAD~1
+
+A) git revert
+--------------
+- Creates a NEW commit that reverses the changes introduced by an earlier commit.
+- Keeps the original commit in the project's history.
+- Does not rewrite commit history.
+- Usually the safer choice when the commit has already been pushed to a shared remote repository.
+
+Example:
+    git revert <commit-hash>
+
+This creates a new commit that undoes the changes from the selected commit.
+
+B) git reset --hard HEAD~1
+--------------------------
+- Moves the current branch pointer (HEAD) back by one commit.
+- Removes the latest commit from the current branch's visible history.
+- Resets the staging area and working directory to match the target commit.
+- Any uncommitted changes in the working directory or staging area can be permanently lost.
+- It changes local history, so it should be used carefully, especially on shared branches.
+
+Example:
+    git reset --hard HEAD~1
+
+This moves the current branch back to its parent commit and discards the changes
+that were introduced after that point from the current working tree.
+
+MAIN DIFFERENCE
+---------------
+git revert:
+    Undoes changes by adding a new commit. The old commit remains in history.
+
+git reset --hard:
+    Moves the branch back to an earlier commit and rewrites the local branch history.
+    It also discards uncommitted working-tree and staged changes.
+
+Rule of thumb:
+- Prefer git revert for commits that have already been shared/pushed.
+- Use git reset --hard for local work only when you are sure you want to discard it.
+
+
+2. HOW TO ROLL BACK TO A SPECIFIC COMMIT (LOCAL OR REMOTE)
+
+First, find the commit:
+    git log --oneline
+
+Copy the hash of the commit you want to return to. Replace <commit-hash>
+in the commands below with that hash.
+
+A) Roll back a LOCAL branch
+
+Option 1: Keep the changes staged:
+    git reset --soft <commit-hash>
+
+The branch moves to the selected commit, but changes from later commits remain staged.
+
+Option 2: Keep the changes in the working directory (not staged):
+    git reset --mixed <commit-hash>
+
+This is the default reset mode. The branch moves to the selected commit, and later
+changes remain in the working directory as unstaged changes.
+
+Option 3: Discard later changes:
+    git reset --hard <commit-hash>
+
+The branch, staging area, and working directory are reset to the selected commit.
+Changes after that commit are discarded from the current branch and working tree.
+Be careful: this can cause data loss.
+
+B) Roll back a REMOTE branch
+
+Safer approach (recommended for shared branches):
+    git revert <commit-hash>
+    git push origin <branch-name>
+
+This creates a new commit that reverses the selected commit, then pushes that
+new commit to the remote repository. If several commits need to be undone,
+revert the relevant commits carefully, usually from newest to oldest.
+
+History-rewriting approach (use only when appropriate and with permission):
+    git reset --hard <commit-hash>
+    git push --force-with-lease origin <branch-name>
+
+This moves the local branch back to the selected commit and updates the remote
+branch by force-pushing. It rewrites remote history and can affect other
+collaborators' work. Coordinate with the team before using it.
+Do not use plain --force when --force-with-lease is available.
+
+Important:
+- A normal git push cannot usually update a remote branch after a local reset
+  if that update would remove commits from the remote history.
+- For shared/team repositories, git revert is generally the safer rollback method.
+- Replace <branch-name> with the actual branch name, such as main or master.
+
+
+3. SSH vs. SHA
+
+SSH (Secure Shell)
+------------------
+- SSH is a secure network protocol used to connect to another computer or service.
+- With GitHub, SSH can authenticate your computer using an SSH key pair.
+- The key pair contains a private key (kept secret on your computer) and a public
+  key (added to your GitHub account).
+- After setup, you can use an SSH remote URL to communicate with GitHub without
+  entering your GitHub password for every Git operation.
+
+Example SSH remote URL:
+    git@github.com:username/repository.git
+
+SHA (Secure Hash Algorithm)
+---------------------------
+- SHA is a family of cryptographic hash functions.
+- Git uses hash values to identify objects such as commits.
+- A commit hash is a unique-looking identifier calculated from the commit's
+  content and metadata.
+- You can view commit hashes with:
+
+    git log --oneline
+
+Example (short hash):
+    a1b2c3d Add login page
+
+MAIN DIFFERENCE
+---------------
+SSH:
+    A secure way to authenticate and communicate with GitHub.
+
+SHA:
+    A hash algorithm Git uses to identify commits and other Git objects.
+
+In short:
+    SSH is about secure connection/authentication.
+    SHA is about creating hash identifiers for data.
+
+
+4. QUICK SUMMARY
+
+- git revert: creates a new commit to undo an earlier commit.
+- git reset --hard: moves the current branch backward and discards staged and
+  unstaged changes in the working tree.
+- git log --oneline: displays a short list of commits and their hashes.
+- git reset --soft: moves HEAD but keeps later changes staged.
+- git reset --mixed: moves HEAD and keeps later changes unstaged.
+- git reset --hard: moves HEAD and discards later working-tree changes.
+- git push: sends local commits to a remote repository.
+- git push --force-with-lease: updates a remote branch while rewriting its history,
+  only if the remote has not changed unexpectedly.
+- SSH: secure protocol used for authentication/connection.
+- SHA: hash algorithm used by Git to identify commits and objects.

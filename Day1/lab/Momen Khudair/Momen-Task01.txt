@@ -1,0 +1,74 @@
+1. GIT REVERT
+-------------
+Creates a NEW commit that undoes a previous commit. History is preserved.
+Safe for shared branches.
+
+  git revert HEAD                 # undo the latest commit
+  git revert --no-commit A..B     # undo a range, commit manually later
+
+
+2. GIT RESET
+------------
+Moves the branch pointer backwards. REWRITES history. Dangerous on shared
+branches.
+
+  git reset --soft HEAD~1   # undo commit, keep changes staged
+  git reset --mixed HEAD~1  # undo commit, unstage changes (default)
+  git reset --hard HEAD~1   # undo commit, WIPE changes (unrecoverable)
+
+Revert vs Reset:
+  - revert = safe, keeps history, use on shared branches
+  - reset  = rewrites history, use locally only
+
+
+3. ROLLBACK TO A SPECIFIC COMMIT
+--------------------------------
+LOCAL:
+  git reset --hard HEAD~1   # go back 1 commit, wipe changes
+  git reset --soft HEAD~1   # go back 1 commit, keep changes staged
+
+REMOTE (shared branch):
+  Use revert — never reset + force push.
+
+    git revert <commit-id>
+    git push origin main
+
+REMOTE (personal branch only, extreme cases):
+    git reset --hard HEAD~1
+    git push --force-with-lease origin main
+
+Other remote options:
+  git checkout <Id> -- <filePath>           # restore a specific file
+ 
+
+Rule: On shared branches, revert is the default. reset + force push is last resort.
+
+
+4. SHA (SECURE HASH ALGORITHM)
+------------------------------
+A fingerprint of data. Fixed length. One-way.
+
+Properties:
+  - Same input -> same output
+  - Small change -> totally different output
+  - Cannot reverse the hash
+
+Git uses SHA-1 by default (SHA-256 available via git init --object-format=sha256).
+Every commit/tree/blob has a SHA. Short SHA = first 7 chars (e.g. a1b2c3d).
+
+5. SSH KEYS
+-----------
+Lets you connect to GitHub without typing a password each time.
+
+Two keys:
+  - Private key (~/.ssh/id_ed25519)      -> NEVER share
+  - Public key  (~/.ssh/id_ed25519.pub)  -> add to GitHub
+
+Setup:
+  ssh-keygen -t ed25519 -C "you@example.com"
+  cat ~/.ssh/id_ed25519.pub          # copy this
+  GitHub -> Settings -> SSH keys -> paste
+  ssh -T git@github.com              # test
+  git remote add origin git@github.com:user/repo.git
+
+Rule: Never share the private key. Only the .pub goes to GitHub.
