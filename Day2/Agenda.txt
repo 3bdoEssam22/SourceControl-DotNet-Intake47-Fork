@@ -66,12 +66,31 @@ git push origin mybranch ====> changes are not in my code
  git pull origin master ===> conflict (solve )
  ********** start your code ===> add , commit , push
 
-
-
-
 === Pull Request 
     == Differenet Between (git pull & Pull Request)
+
 === Stashing
+
+  -- create stash : 
+     ** git stash
+     ** git stash -m "msg"
+-- list all stashes :
+   ** git stash list
+-- show stash content  ===> last in first out
+- delete from queue
+ ** git stash pop
+- save place in queue
+ ** git stash apply
+-- show spcific stash content 
+- delete from queue 
+ ** git stash pop stashId (stash@{0})
+- save place in queue
+ ** git stash apply stashId (stash@{0})
+== delete stash queue : 
+  ** git stash clear
+== delete specific stash queue : 
+  ** git stash drop stashId (stash@{0})
+
+  
 === Issues  & link Issue Using Project
 === Organization 
- test
