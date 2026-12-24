@@ -31,6 +31,24 @@
  -- push branch on git hub
          ** git push origin branchName
 
+         ======================= Merge local ===========
+      master  && feat-navbar
+    (feat-navbar)
+      ** git switch feat-navbar    
+      ** git merge master
+          -- No conflict 
+          -- Conflict 
+              --- Solve conflict => add , commit 
+    (master)
+      ** git switch master    
+      ** git merge  feat-navbar
+          -- No conflict 
+          -- Conflict 
+              --- Solve conflict => add , commit 
+    
+
+
+
 
 === Pull Request 
     == Differenet Between (git pull & Pull Request)
