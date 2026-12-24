@@ -1,4 +1,8 @@
-p{
+section{
+    text-align: end;
+    color: red;
+    justify-content: space-around;
+}p{
     color:yellow;
     margin: 10;
     text-align: calc();
