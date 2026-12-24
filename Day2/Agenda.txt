@@ -52,9 +52,19 @@ repo > pull request > new Pull Request >
       
       main -------- compare
        login <<<<<<< master
-  ****** coflict   =========> solve conflict 
-  ****** Not =============> Merge   
+  ****** coflict   =========> solve conflict  ===> choose (changes in two branches)
+  ****** Not =============> Merge automatic ===> (merege changes in master)
     
+
+
+=====================> team ===========>
+git status
+(add && commit)
+git push origin mybranch ====> changes are not in my code
+ (git pull remote branch) ==> git push 
+
+ git pull origin master ===> conflict (solve )
+ ********** start your code ===> add , commit , push
 
 
 
